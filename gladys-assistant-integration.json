@@ -1,0 +1,1291 @@
+{
+  "manifest_version": 1,
+  "type": "device",
+  "name": "ComfyUI",
+  "description": {
+    "en": "Generate images with your ComfyUI server from scenes and the dashboard, with no cloud.",
+    "fr": "Générez des images avec votre serveur ComfyUI depuis les scènes et le tableau de bord.",
+    "de": "Erzeuge Bilder mit deinem ComfyUI-Server aus Szenen und dem Dashboard, ohne Cloud.",
+    "es": "Genera imágenes con tu servidor ComfyUI desde escenas y el panel, sin nube."
+  },
+  "version": "0.1.0",
+  "docker_image": "ghcr.io/william-de71/gladys-comfyui:0.1.0",
+  "gladys_version": ">=5.3.0",
+  "categories": ["assistants", "multimedia", "leisure"],
+  "keywords": [
+    "ComfyUI",
+    "Stable Diffusion",
+    "SDXL",
+    "Flux",
+    "image generation",
+    "text to image",
+    "génération d'images",
+    "IA",
+    "Bildgenerierung",
+    "generación de imágenes"
+  ],
+  "transports": ["local"],
+  "cover_image": "https://raw.githubusercontent.com/William-De71/gladys-comfyui/main/cover.jpg",
+  "config_schema": [
+    {
+      "key": "intro",
+      "type": "section",
+      "label": {
+        "en": "ComfyUI",
+        "fr": "ComfyUI",
+        "de": "ComfyUI",
+        "es": "ComfyUI"
+      },
+      "description": {
+        "en": "How to connect:\n1. Start ComfyUI with --listen so that Gladys can reach it on your network (for example python main.py --listen 0.0.0.0).\n2. Enter its address below, then use “Test the connection”.\n3. In the Discover tab, add the ComfyUI device: its camera shows the last image.\nEverything stays on your network: the texts and the images never leave your home.",
+        "fr": "Pour se connecter :\n1. Lancez ComfyUI avec --listen pour que Gladys l'atteigne sur votre réseau (par exemple python main.py --listen 0.0.0.0).\n2. Saisissez son adresse ci-dessous, puis utilisez « Tester la connexion ».\n3. Dans l'onglet Découverte, ajoutez l'appareil ComfyUI : sa caméra affiche la dernière image.\nTout reste sur votre réseau : les textes et les images ne sortent jamais de chez vous.",
+        "de": "So verbindest du dich:\n1. Starte ComfyUI mit --listen, damit Gladys es in deinem Netzwerk erreicht (zum Beispiel python main.py --listen 0.0.0.0).\n2. Gib unten seine Adresse ein und nutze dann „Verbindung testen“.\n3. Füge im Tab Erkennung das Gerät ComfyUI hinzu: seine Kamera zeigt das letzte Bild.\nAlles bleibt in deinem Netzwerk: Texte und Bilder verlassen nie dein Zuhause.",
+        "es": "Cómo conectarse:\n1. Inicia ComfyUI con --listen para que Gladys lo alcance en tu red (por ejemplo python main.py --listen 0.0.0.0).\n2. Introduce su dirección abajo y usa «Probar la conexión».\n3. En la pestaña Descubrir, añade el dispositivo ComfyUI: su cámara muestra la última imagen.\nTodo se queda en tu red: los textos y las imágenes nunca salen de tu casa."
+      },
+      "links": [
+        {
+          "url": "https://docs.comfy.org/",
+          "label": {
+            "en": "ComfyUI documentation",
+            "fr": "Documentation de ComfyUI",
+            "de": "ComfyUI-Dokumentation",
+            "es": "Documentación de ComfyUI"
+          }
+        },
+        {
+          "url": "https://github.com/comfyanonymous/ComfyUI",
+          "label": {
+            "en": "ComfyUI on GitHub",
+            "fr": "ComfyUI sur GitHub",
+            "de": "ComfyUI auf GitHub",
+            "es": "ComfyUI en GitHub"
+          }
+        }
+      ]
+    },
+    {
+      "key": "server_url",
+      "type": "string",
+      "required": true,
+      "label": {
+        "en": "Address of the ComfyUI server",
+        "fr": "Adresse du serveur ComfyUI",
+        "de": "Adresse des ComfyUI-Servers",
+        "es": "Dirección del servidor ComfyUI"
+      },
+      "description": {
+        "en": "IP address and port, 8188 by default.",
+        "fr": "Adresse IP et port, 8188 par défaut.",
+        "de": "IP-Adresse und Port, standardmäßig 8188.",
+        "es": "Dirección IP y puerto, 8188 por defecto."
+      },
+      "placeholder": {
+        "en": "http://192.168.1.20:8188",
+        "fr": "http://192.168.1.20:8188",
+        "de": "http://192.168.1.20:8188",
+        "es": "http://192.168.1.20:8188"
+      }
+    },
+    {
+      "key": "access_token",
+      "type": "secret",
+      "label": {
+        "en": "Access token (optional)",
+        "fr": "Jeton d'accès (facultatif)",
+        "de": "Zugriffstoken (optional)",
+        "es": "Token de acceso (opcional)"
+      },
+      "description": {
+        "en": "Only for a server behind a reverse proxy that asks for “Authorization: Bearer”. ComfyUI itself has none.",
+        "fr": "Seulement pour un serveur derrière un proxy inverse qui demande « Authorization: Bearer ». ComfyUI lui-même n'en a pas.",
+        "de": "Nur für einen Server hinter einem Reverse-Proxy, der „Authorization: Bearer“ verlangt. ComfyUI selbst hat keins.",
+        "es": "Solo para un servidor detrás de un proxy inverso que pide «Authorization: Bearer». ComfyUI no tiene."
+      }
+    },
+    {
+      "key": "built_in_section",
+      "type": "section",
+      "label": {
+        "en": "Built-in workflow (text to image)",
+        "fr": "Workflow intégré (texte vers image)",
+        "de": "Eingebauter Workflow (Text zu Bild)",
+        "es": "Workflow integrado (texto a imagen)"
+      },
+      "description": {
+        "en": "A classic text-to-image graph (checkpoint, sampler, decoder) for Stable Diffusion 1.5 and SDXL checkpoints. For Flux, video or anything else, use your own workflows below.",
+        "fr": "Un graphe texte vers image classique (checkpoint, sampler, décodeur) pour les checkpoints Stable Diffusion 1.5 et SDXL. Pour Flux, la vidéo ou autre chose, utilisez vos propres workflows plus bas.",
+        "de": "Ein klassischer Text-zu-Bild-Graph (Checkpoint, Sampler, Decoder) für Stable-Diffusion-1.5- und SDXL-Checkpoints. Für Flux, Video oder anderes nutze unten deine eigenen Workflows.",
+        "es": "Un grafo clásico de texto a imagen (checkpoint, sampler, decodificador) para checkpoints Stable Diffusion 1.5 y SDXL. Para Flux, vídeo u otra cosa, usa tus propios workflows más abajo."
+      }
+    },
+    {
+      "key": "checkpoint",
+      "type": "string",
+      "label": {
+        "en": "Checkpoint",
+        "fr": "Checkpoint",
+        "de": "Checkpoint",
+        "es": "Checkpoint"
+      },
+      "description": {
+        "en": "File name in models/checkpoints. Empty: the first one of the server (“Test the connection” lists them).",
+        "fr": "Nom du fichier dans models/checkpoints. Vide : le premier du serveur (« Tester la connexion » les liste).",
+        "de": "Dateiname in models/checkpoints. Leer: der erste des Servers („Verbindung testen“ listet sie auf).",
+        "es": "Nombre del archivo en models/checkpoints. Vacío: el primero del servidor («Probar la conexión» los lista)."
+      },
+      "placeholder": {
+        "en": "sd_xl_base_1.0.safetensors",
+        "fr": "sd_xl_base_1.0.safetensors",
+        "de": "sd_xl_base_1.0.safetensors",
+        "es": "sd_xl_base_1.0.safetensors"
+      }
+    },
+    {
+      "key": "width",
+      "type": "number",
+      "min": 64,
+      "max": 2048,
+      "default": 1024,
+      "label": {
+        "en": "Width (px)",
+        "fr": "Largeur (px)",
+        "de": "Breite (px)",
+        "es": "Ancho (px)"
+      }
+    },
+    {
+      "key": "height",
+      "type": "number",
+      "min": 64,
+      "max": 2048,
+      "default": 1024,
+      "label": {
+        "en": "Height (px)",
+        "fr": "Hauteur (px)",
+        "de": "Höhe (px)",
+        "es": "Alto (px)"
+      }
+    },
+    {
+      "key": "steps",
+      "type": "number",
+      "min": 1,
+      "max": 150,
+      "default": 25,
+      "label": {
+        "en": "Steps",
+        "fr": "Étapes",
+        "de": "Schritte",
+        "es": "Pasos"
+      },
+      "description": {
+        "en": "More steps: finer but slower.",
+        "fr": "Plus d'étapes : plus fin mais plus lent.",
+        "de": "Mehr Schritte: feiner, aber langsamer.",
+        "es": "Más pasos: más fino pero más lento."
+      }
+    },
+    {
+      "key": "cfg",
+      "type": "number",
+      "min": 1,
+      "max": 30,
+      "default": 7,
+      "label": {
+        "en": "CFG scale",
+        "fr": "Échelle CFG",
+        "de": "CFG-Skala",
+        "es": "Escala CFG"
+      },
+      "description": {
+        "en": "How closely the image follows the text (5 to 8 usually).",
+        "fr": "À quel point l'image suit le texte (souvent 5 à 8).",
+        "de": "Wie genau das Bild dem Text folgt (meist 5 bis 8).",
+        "es": "Cuánto sigue la imagen al texto (normalmente de 5 a 8)."
+      }
+    },
+    {
+      "key": "sampler",
+      "type": "select",
+      "default": "euler",
+      "label": {
+        "en": "Sampler",
+        "fr": "Sampler",
+        "de": "Sampler",
+        "es": "Sampler"
+      },
+      "options": [
+        {
+          "value": "euler",
+          "label": {
+            "en": "euler",
+            "fr": "euler",
+            "de": "euler",
+            "es": "euler"
+          }
+        },
+        {
+          "value": "euler_ancestral",
+          "label": {
+            "en": "euler_ancestral",
+            "fr": "euler_ancestral",
+            "de": "euler_ancestral",
+            "es": "euler_ancestral"
+          }
+        },
+        {
+          "value": "heun",
+          "label": {
+            "en": "heun",
+            "fr": "heun",
+            "de": "heun",
+            "es": "heun"
+          }
+        },
+        {
+          "value": "dpm_2",
+          "label": {
+            "en": "dpm_2",
+            "fr": "dpm_2",
+            "de": "dpm_2",
+            "es": "dpm_2"
+          }
+        },
+        {
+          "value": "dpmpp_2m",
+          "label": {
+            "en": "dpmpp_2m",
+            "fr": "dpmpp_2m",
+            "de": "dpmpp_2m",
+            "es": "dpmpp_2m"
+          }
+        },
+        {
+          "value": "dpmpp_2m_sde",
+          "label": {
+            "en": "dpmpp_2m_sde",
+            "fr": "dpmpp_2m_sde",
+            "de": "dpmpp_2m_sde",
+            "es": "dpmpp_2m_sde"
+          }
+        },
+        {
+          "value": "dpmpp_sde",
+          "label": {
+            "en": "dpmpp_sde",
+            "fr": "dpmpp_sde",
+            "de": "dpmpp_sde",
+            "es": "dpmpp_sde"
+          }
+        },
+        {
+          "value": "dpmpp_3m_sde",
+          "label": {
+            "en": "dpmpp_3m_sde",
+            "fr": "dpmpp_3m_sde",
+            "de": "dpmpp_3m_sde",
+            "es": "dpmpp_3m_sde"
+          }
+        },
+        {
+          "value": "ddim",
+          "label": {
+            "en": "ddim",
+            "fr": "ddim",
+            "de": "ddim",
+            "es": "ddim"
+          }
+        },
+        {
+          "value": "uni_pc",
+          "label": {
+            "en": "uni_pc",
+            "fr": "uni_pc",
+            "de": "uni_pc",
+            "es": "uni_pc"
+          }
+        },
+        {
+          "value": "lcm",
+          "label": {
+            "en": "lcm",
+            "fr": "lcm",
+            "de": "lcm",
+            "es": "lcm"
+          }
+        }
+      ]
+    },
+    {
+      "key": "scheduler",
+      "type": "select",
+      "default": "normal",
+      "label": {
+        "en": "Scheduler",
+        "fr": "Planificateur (scheduler)",
+        "de": "Scheduler",
+        "es": "Planificador (scheduler)"
+      },
+      "options": [
+        {
+          "value": "normal",
+          "label": {
+            "en": "normal",
+            "fr": "normal",
+            "de": "normal",
+            "es": "normal"
+          }
+        },
+        {
+          "value": "karras",
+          "label": {
+            "en": "karras",
+            "fr": "karras",
+            "de": "karras",
+            "es": "karras"
+          }
+        },
+        {
+          "value": "exponential",
+          "label": {
+            "en": "exponential",
+            "fr": "exponential",
+            "de": "exponential",
+            "es": "exponential"
+          }
+        },
+        {
+          "value": "sgm_uniform",
+          "label": {
+            "en": "sgm_uniform",
+            "fr": "sgm_uniform",
+            "de": "sgm_uniform",
+            "es": "sgm_uniform"
+          }
+        },
+        {
+          "value": "simple",
+          "label": {
+            "en": "simple",
+            "fr": "simple",
+            "de": "simple",
+            "es": "simple"
+          }
+        },
+        {
+          "value": "beta",
+          "label": {
+            "en": "beta",
+            "fr": "beta",
+            "de": "beta",
+            "es": "beta"
+          }
+        }
+      ]
+    },
+    {
+      "key": "negative_prompt",
+      "type": "string",
+      "default": "blurry, low quality, watermark, text",
+      "label": {
+        "en": "Negative prompt",
+        "fr": "Prompt négatif",
+        "de": "Negativ-Prompt",
+        "es": "Prompt negativo"
+      },
+      "description": {
+        "en": "What the images should avoid, unless a scene says otherwise.",
+        "fr": "Ce que les images doivent éviter, sauf si une scène dit autre chose.",
+        "de": "Was die Bilder vermeiden sollen, außer eine Szene sagt etwas anderes.",
+        "es": "Lo que las imágenes deben evitar, salvo que una escena diga otra cosa."
+      }
+    },
+    {
+      "key": "workflows_section",
+      "type": "section",
+      "label": {
+        "en": "Your own workflows",
+        "fr": "Vos propres workflows",
+        "de": "Deine eigenen Workflows",
+        "es": "Tus propios workflows"
+      },
+      "description": {
+        "en": "In ComfyUI, open your workflow and use Workflow → Export (API), then paste the content of the file below. Gladys puts its text where the workflow says {{prompt}} (and {{negative_prompt}}), or else in the text encoders wired to the sampler, and gives a new seed to every sampler.",
+        "fr": "Dans ComfyUI, ouvrez votre workflow et utilisez Workflow → Exporter (API), puis collez ci-dessous le contenu du fichier. Gladys met son texte là où le workflow indique {{prompt}} (et {{negative_prompt}}), sinon dans les encodeurs de texte reliés au sampler, et donne une nouvelle graine à chaque sampler.",
+        "de": "Öffne in ComfyUI deinen Workflow und nutze Workflow → Export (API), dann füge unten den Inhalt der Datei ein. Gladys setzt seinen Text dort ein, wo der Workflow {{prompt}} (und {{negative_prompt}}) sagt, sonst in die mit dem Sampler verbundenen Text-Encoder, und gibt jedem Sampler einen neuen Seed.",
+        "es": "En ComfyUI, abre tu workflow y usa Workflow → Exportar (API), luego pega abajo el contenido del archivo. Gladys pone su texto donde el workflow indica {{prompt}} (y {{negative_prompt}}), si no en los codificadores de texto conectados al sampler, y da una nueva semilla a cada sampler."
+      }
+    },
+    {
+      "key": "workflow_1_name",
+      "type": "string",
+      "label": {
+        "en": "Name of workflow 1",
+        "fr": "Nom du workflow 1",
+        "de": "Name von Workflow 1",
+        "es": "Nombre del workflow 1"
+      },
+      "placeholder": {
+        "en": "Flux portrait",
+        "fr": "Portrait Flux",
+        "de": "Flux-Porträt",
+        "es": "Retrato Flux"
+      }
+    },
+    {
+      "key": "workflow_1",
+      "type": "string",
+      "label": {
+        "en": "Workflow 1 (API format)",
+        "fr": "Workflow 1 (format API)",
+        "de": "Workflow 1 (API-Format)",
+        "es": "Workflow 1 (formato API)"
+      },
+      "description": {
+        "en": "The JSON of “Export (API)”.",
+        "fr": "Le JSON de « Exporter (API) ».",
+        "de": "Das JSON von „Export (API)“.",
+        "es": "El JSON de «Exportar (API)»."
+      },
+      "placeholder": {
+        "en": "{\"3\": {\"class_type\": \"KSampler\", …}}",
+        "fr": "{\"3\": {\"class_type\": \"KSampler\", …}}",
+        "de": "{\"3\": {\"class_type\": \"KSampler\", …}}",
+        "es": "{\"3\": {\"class_type\": \"KSampler\", …}}"
+      }
+    },
+    {
+      "key": "workflow_2_name",
+      "type": "string",
+      "label": {
+        "en": "Name of workflow 2",
+        "fr": "Nom du workflow 2",
+        "de": "Name von Workflow 2",
+        "es": "Nombre del workflow 2"
+      },
+      "placeholder": {
+        "en": "Watercolour",
+        "fr": "Aquarelle",
+        "de": "Aquarell",
+        "es": "Acuarela"
+      }
+    },
+    {
+      "key": "workflow_2",
+      "type": "string",
+      "label": {
+        "en": "Workflow 2 (API format)",
+        "fr": "Workflow 2 (format API)",
+        "de": "Workflow 2 (API-Format)",
+        "es": "Workflow 2 (formato API)"
+      },
+      "description": {
+        "en": "The JSON of “Export (API)”.",
+        "fr": "Le JSON de « Exporter (API) ».",
+        "de": "Das JSON von „Export (API)“.",
+        "es": "El JSON de «Exportar (API)»."
+      },
+      "placeholder": {
+        "en": "{\"3\": {\"class_type\": \"KSampler\", …}}",
+        "fr": "{\"3\": {\"class_type\": \"KSampler\", …}}",
+        "de": "{\"3\": {\"class_type\": \"KSampler\", …}}",
+        "es": "{\"3\": {\"class_type\": \"KSampler\", …}}"
+      }
+    },
+    {
+      "key": "workflow_3_name",
+      "type": "string",
+      "label": {
+        "en": "Name of workflow 3",
+        "fr": "Nom du workflow 3",
+        "de": "Name von Workflow 3",
+        "es": "Nombre del workflow 3"
+      },
+      "placeholder": {
+        "en": "Upscale",
+        "fr": "Agrandissement",
+        "de": "Hochskalierung",
+        "es": "Ampliación"
+      }
+    },
+    {
+      "key": "workflow_3",
+      "type": "string",
+      "label": {
+        "en": "Workflow 3 (API format)",
+        "fr": "Workflow 3 (format API)",
+        "de": "Workflow 3 (API-Format)",
+        "es": "Workflow 3 (formato API)"
+      },
+      "description": {
+        "en": "The JSON of “Export (API)”.",
+        "fr": "Le JSON de « Exporter (API) ».",
+        "de": "Das JSON von „Export (API)“.",
+        "es": "El JSON de «Exportar (API)»."
+      },
+      "placeholder": {
+        "en": "{\"3\": {\"class_type\": \"KSampler\", …}}",
+        "fr": "{\"3\": {\"class_type\": \"KSampler\", …}}",
+        "de": "{\"3\": {\"class_type\": \"KSampler\", …}}",
+        "es": "{\"3\": {\"class_type\": \"KSampler\", …}}"
+      }
+    },
+    {
+      "key": "options_section",
+      "type": "section",
+      "label": {
+        "en": "Options",
+        "fr": "Options",
+        "de": "Optionen",
+        "es": "Opciones"
+      },
+      "description": {
+        "en": "The images Gladys asks for always appear in Gladys. The option below also shows those you make from ComfyUI itself.",
+        "fr": "Les images demandées par Gladys apparaissent toujours dans Gladys. L'option ci-dessous montre aussi celles que vous faites depuis ComfyUI.",
+        "de": "Die von Gladys angeforderten Bilder erscheinen immer in Gladys. Die Option unten zeigt auch die, die du direkt in ComfyUI erstellst.",
+        "es": "Las imágenes que pide Gladys siempre aparecen en Gladys. La opción de abajo muestra también las que haces desde ComfyUI."
+      }
+    },
+    {
+      "key": "follow_all",
+      "type": "boolean",
+      "default": true,
+      "label": {
+        "en": "Follow every image of ComfyUI",
+        "fr": "Suivre toutes les images de ComfyUI",
+        "de": "Jedem Bild von ComfyUI folgen",
+        "es": "Seguir todas las imágenes de ComfyUI"
+      },
+      "description": {
+        "en": "Show the images made from ComfyUI or other tools too, and fire “An image is ready” for them.",
+        "fr": "Afficher aussi les images faites depuis ComfyUI ou d'autres outils, et déclencher « Une image est prête » pour elles.",
+        "de": "Auch die aus ComfyUI oder anderen Tools erstellten Bilder zeigen und für sie „Ein Bild ist fertig“ auslösen.",
+        "es": "Mostrar también las imágenes hechas desde ComfyUI u otras herramientas, y lanzar «Una imagen está lista» para ellas."
+      }
+    },
+    {
+      "key": "language",
+      "type": "select",
+      "default": "auto",
+      "label": {
+        "en": "Language of the device texts",
+        "fr": "Langue des textes de l'appareil",
+        "de": "Sprache der Gerätetexte",
+        "es": "Idioma de los textos del dispositivo"
+      },
+      "description": {
+        "en": "Names of the features and status. Automatic: the language of your dashboard.",
+        "fr": "Noms des fonctionnalités et état. Automatique : la langue de votre tableau de bord.",
+        "de": "Namen der Funktionen und Status. Automatisch: die Sprache deines Dashboards.",
+        "es": "Nombres de las funciones y estado. Automático: el idioma de tu panel."
+      },
+      "options": [
+        {
+          "value": "auto",
+          "label": {
+            "en": "Automatic",
+            "fr": "Automatique",
+            "de": "Automatisch",
+            "es": "Automático"
+          }
+        },
+        {
+          "value": "en",
+          "label": {
+            "en": "English",
+            "fr": "English",
+            "de": "English",
+            "es": "English"
+          }
+        },
+        {
+          "value": "fr",
+          "label": {
+            "en": "Français",
+            "fr": "Français",
+            "de": "Français",
+            "es": "Français"
+          }
+        },
+        {
+          "value": "de",
+          "label": {
+            "en": "Deutsch",
+            "fr": "Deutsch",
+            "de": "Deutsch",
+            "es": "Deutsch"
+          }
+        },
+        {
+          "value": "es",
+          "label": {
+            "en": "Español",
+            "fr": "Español",
+            "de": "Español",
+            "es": "Español"
+          }
+        }
+      ]
+    }
+  ],
+  "actions": [
+    {
+      "key": "test_connection",
+      "timeout_seconds": 60,
+      "label": {
+        "en": "Test the connection",
+        "fr": "Tester la connexion",
+        "de": "Verbindung testen",
+        "es": "Probar la conexión"
+      },
+      "description": {
+        "en": "Reaches the server and lists its checkpoints and the state of your workflows.",
+        "fr": "Contacte le serveur et liste ses checkpoints et l'état de vos workflows.",
+        "de": "Kontaktiert den Server und listet seine Checkpoints und den Zustand deiner Workflows auf.",
+        "es": "Contacta con el servidor y lista sus checkpoints y el estado de tus workflows."
+      }
+    }
+  ],
+  "widgets": [
+    {
+      "key": "image",
+      "icon": "image",
+      "label": {
+        "en": "Generated image",
+        "fr": "Image générée",
+        "de": "Generiertes Bild",
+        "es": "Imagen generada"
+      },
+      "description": {
+        "en": "The last image, its text, and a button to generate a new one.",
+        "fr": "La dernière image, son texte, et un bouton pour en générer une nouvelle.",
+        "de": "Das letzte Bild, sein Text und ein Button für ein neues.",
+        "es": "La última imagen, su texto y un botón para generar otra."
+      },
+      "action_timeout_seconds": 30
+    },
+    {
+      "key": "history",
+      "icon": "grid",
+      "label": {
+        "en": "Latest images",
+        "fr": "Dernières images",
+        "de": "Letzte Bilder",
+        "es": "Últimas imágenes"
+      },
+      "description": {
+        "en": "The last 12 images as a grid, with their details on tap.",
+        "fr": "Les 12 dernières images en grille, avec leurs détails au toucher.",
+        "de": "Die letzten 12 Bilder als Raster, Details per Tippen.",
+        "es": "Las 12 últimas imágenes en cuadrícula, con sus detalles al tocar."
+      }
+    },
+    {
+      "key": "server",
+      "icon": "cpu",
+      "label": {
+        "en": "ComfyUI server",
+        "fr": "Serveur ComfyUI",
+        "de": "ComfyUI-Server",
+        "es": "Servidor ComfyUI"
+      },
+      "description": {
+        "en": "Queue, free memory, last duration; stop, clear the queue, free the memory.",
+        "fr": "File, mémoire libre, dernière durée ; arrêter, vider la file, libérer la mémoire.",
+        "de": "Warteschlange, freier Speicher, letzte Dauer; stoppen, leeren, Speicher freigeben.",
+        "es": "Cola, memoria libre, última duración; detener, vaciar la cola, liberar memoria."
+      },
+      "action_timeout_seconds": 30
+    }
+  ],
+  "scene_triggers": [
+    {
+      "key": "image_ready",
+      "label": {
+        "en": "An image is ready",
+        "fr": "Une image est prête",
+        "de": "Ein Bild ist fertig",
+        "es": "Una imagen está lista"
+      },
+      "description": {
+        "en": "A generation asked from the dashboard or made in ComfyUI is finished (an image a scene asked for is in the outputs of its action).",
+        "fr": "Une génération demandée depuis le tableau de bord ou faite dans ComfyUI est terminée (une image demandée par une scène est dans les sorties de son action).",
+        "de": "Eine im Dashboard angeforderte oder in ComfyUI erstellte Generierung ist fertig (ein von einer Szene angefordertes Bild steht in den Ausgaben ihrer Aktion).",
+        "es": "Una generación pedida desde el panel o hecha en ComfyUI ha terminado (una imagen pedida por una escena está en las salidas de su acción)."
+      },
+      "fields": [
+        {
+          "key": "source",
+          "type": "multi_select",
+          "label": {
+            "en": "Asked by",
+            "fr": "Demandée par",
+            "de": "Angefordert von",
+            "es": "Pedida por"
+          },
+          "description": {
+            "en": "Empty: any.",
+            "fr": "Vide : toutes.",
+            "de": "Leer: alle.",
+            "es": "Vacío: todas."
+          },
+          "options": [
+            {
+              "value": "widget",
+              "label": {
+                "en": "The dashboard",
+                "fr": "Le tableau de bord",
+                "de": "Das Dashboard",
+                "es": "El panel"
+              }
+            },
+            {
+              "value": "comfyui",
+              "label": {
+                "en": "ComfyUI or another tool",
+                "fr": "ComfyUI ou un autre outil",
+                "de": "ComfyUI oder ein anderes Tool",
+                "es": "ComfyUI u otra herramienta"
+              }
+            }
+          ]
+        },
+        {
+          "key": "workflow",
+          "type": "multi_select",
+          "label": {
+            "en": "Workflow",
+            "fr": "Workflow",
+            "de": "Workflow",
+            "es": "Workflow"
+          },
+          "description": {
+            "en": "Empty: any.",
+            "fr": "Vide : tous.",
+            "de": "Leer: alle.",
+            "es": "Vacío: todos."
+          },
+          "options": [
+            {
+              "value": "built_in",
+              "label": {
+                "en": "Built-in (text to image)",
+                "fr": "Intégré (texte vers image)",
+                "de": "Eingebaut (Text zu Bild)",
+                "es": "Integrado (texto a imagen)"
+              }
+            },
+            {
+              "value": "workflow_1",
+              "label": {
+                "en": "Your workflow 1",
+                "fr": "Votre workflow 1",
+                "de": "Dein Workflow 1",
+                "es": "Tu workflow 1"
+              }
+            },
+            {
+              "value": "workflow_2",
+              "label": {
+                "en": "Your workflow 2",
+                "fr": "Votre workflow 2",
+                "de": "Dein Workflow 2",
+                "es": "Tu workflow 2"
+              }
+            },
+            {
+              "value": "workflow_3",
+              "label": {
+                "en": "Your workflow 3",
+                "fr": "Votre workflow 3",
+                "de": "Dein Workflow 3",
+                "es": "Tu workflow 3"
+              }
+            }
+          ]
+        }
+      ],
+      "variables": [
+        {
+          "key": "prompt",
+          "type": "string",
+          "label": {
+            "en": "Text of the image",
+            "fr": "Texte de l'image",
+            "de": "Text des Bildes",
+            "es": "Texto de la imagen"
+          }
+        },
+        {
+          "key": "workflow_name",
+          "type": "string",
+          "label": {
+            "en": "Workflow",
+            "fr": "Workflow",
+            "de": "Workflow",
+            "es": "Workflow"
+          }
+        },
+        {
+          "key": "source",
+          "type": "string",
+          "label": {
+            "en": "Asked by (widget, comfyui)",
+            "fr": "Demandée par (widget, comfyui)",
+            "de": "Angefordert von (widget, comfyui)",
+            "es": "Pedida por (widget, comfyui)"
+          }
+        },
+        {
+          "key": "run_id",
+          "type": "string",
+          "label": {
+            "en": "Run identifier",
+            "fr": "Identifiant de la génération",
+            "de": "Kennung der Generierung",
+            "es": "Identificador de la generación"
+          }
+        },
+        {
+          "key": "seed",
+          "type": "number",
+          "label": {
+            "en": "Seed",
+            "fr": "Graine",
+            "de": "Seed",
+            "es": "Semilla"
+          }
+        },
+        {
+          "key": "duration_seconds",
+          "type": "number",
+          "label": {
+            "en": "Duration (s)",
+            "fr": "Durée (s)",
+            "de": "Dauer (s)",
+            "es": "Duración (s)"
+          }
+        },
+        {
+          "key": "image_url",
+          "type": "string",
+          "label": {
+            "en": "Address of the full image",
+            "fr": "Adresse de l'image complète",
+            "de": "Adresse des vollständigen Bildes",
+            "es": "Dirección de la imagen completa"
+          }
+        }
+      ]
+    },
+    {
+      "key": "generation_failed",
+      "label": {
+        "en": "A generation fails",
+        "fr": "Une génération échoue",
+        "de": "Eine Generierung schlägt fehl",
+        "es": "Una generación falla"
+      },
+      "description": {
+        "en": "A generation asked from the dashboard or made in ComfyUI failed or was stopped.",
+        "fr": "Une génération demandée depuis le tableau de bord ou faite dans ComfyUI a échoué ou a été arrêtée.",
+        "de": "Eine im Dashboard angeforderte oder in ComfyUI erstellte Generierung ist fehlgeschlagen oder wurde gestoppt.",
+        "es": "Una generación pedida desde el panel o hecha en ComfyUI ha fallado o se ha detenido."
+      },
+      "fields": [
+        {
+          "key": "source",
+          "type": "multi_select",
+          "label": {
+            "en": "Asked by",
+            "fr": "Demandée par",
+            "de": "Angefordert von",
+            "es": "Pedida por"
+          },
+          "description": {
+            "en": "Empty: any.",
+            "fr": "Vide : toutes.",
+            "de": "Leer: alle.",
+            "es": "Vacío: todas."
+          },
+          "options": [
+            {
+              "value": "widget",
+              "label": {
+                "en": "The dashboard",
+                "fr": "Le tableau de bord",
+                "de": "Das Dashboard",
+                "es": "El panel"
+              }
+            },
+            {
+              "value": "comfyui",
+              "label": {
+                "en": "ComfyUI or another tool",
+                "fr": "ComfyUI ou un autre outil",
+                "de": "ComfyUI oder ein anderes Tool",
+                "es": "ComfyUI u otra herramienta"
+              }
+            }
+          ]
+        },
+        {
+          "key": "workflow",
+          "type": "multi_select",
+          "label": {
+            "en": "Workflow",
+            "fr": "Workflow",
+            "de": "Workflow",
+            "es": "Workflow"
+          },
+          "description": {
+            "en": "Empty: any.",
+            "fr": "Vide : tous.",
+            "de": "Leer: alle.",
+            "es": "Vacío: todos."
+          },
+          "options": [
+            {
+              "value": "built_in",
+              "label": {
+                "en": "Built-in (text to image)",
+                "fr": "Intégré (texte vers image)",
+                "de": "Eingebaut (Text zu Bild)",
+                "es": "Integrado (texto a imagen)"
+              }
+            },
+            {
+              "value": "workflow_1",
+              "label": {
+                "en": "Your workflow 1",
+                "fr": "Votre workflow 1",
+                "de": "Dein Workflow 1",
+                "es": "Tu workflow 1"
+              }
+            },
+            {
+              "value": "workflow_2",
+              "label": {
+                "en": "Your workflow 2",
+                "fr": "Votre workflow 2",
+                "de": "Dein Workflow 2",
+                "es": "Tu workflow 2"
+              }
+            },
+            {
+              "value": "workflow_3",
+              "label": {
+                "en": "Your workflow 3",
+                "fr": "Votre workflow 3",
+                "de": "Dein Workflow 3",
+                "es": "Tu workflow 3"
+              }
+            }
+          ]
+        }
+      ],
+      "variables": [
+        {
+          "key": "prompt",
+          "type": "string",
+          "label": {
+            "en": "Text of the image",
+            "fr": "Texte de l'image",
+            "de": "Text des Bildes",
+            "es": "Texto de la imagen"
+          }
+        },
+        {
+          "key": "workflow_name",
+          "type": "string",
+          "label": {
+            "en": "Workflow",
+            "fr": "Workflow",
+            "de": "Workflow",
+            "es": "Workflow"
+          }
+        },
+        {
+          "key": "source",
+          "type": "string",
+          "label": {
+            "en": "Asked by (widget, comfyui)",
+            "fr": "Demandée par (widget, comfyui)",
+            "de": "Angefordert von (widget, comfyui)",
+            "es": "Pedida por (widget, comfyui)"
+          }
+        },
+        {
+          "key": "run_id",
+          "type": "string",
+          "label": {
+            "en": "Run identifier",
+            "fr": "Identifiant de la génération",
+            "de": "Kennung der Generierung",
+            "es": "Identificador de la generación"
+          }
+        },
+        {
+          "key": "error",
+          "type": "string",
+          "label": {
+            "en": "Error",
+            "fr": "Erreur",
+            "de": "Fehler",
+            "es": "Error"
+          }
+        },
+        {
+          "key": "node_type",
+          "type": "string",
+          "label": {
+            "en": "Node in error",
+            "fr": "Nœud en erreur",
+            "de": "Fehlerhafter Knoten",
+            "es": "Nodo con error"
+          }
+        }
+      ]
+    }
+  ],
+  "scene_actions": [
+    {
+      "key": "generate_image",
+      "timeout_seconds": 120,
+      "label": {
+        "en": "Generate an image",
+        "fr": "Générer une image",
+        "de": "Ein Bild generieren",
+        "es": "Generar una imagen"
+      },
+      "description": {
+        "en": "Queues the text in ComfyUI; the image becomes the camera image of the ComfyUI device (“Send a camera image” can send it).",
+        "fr": "Envoie le texte à ComfyUI ; l'image devient l'image de caméra de l'appareil ComfyUI (« Envoyer une image de caméra » peut l'envoyer).",
+        "de": "Schickt den Text an ComfyUI; das Bild wird zum Kamerabild des Geräts ComfyUI („Kamerabild senden“ kann es verschicken).",
+        "es": "Envía el texto a ComfyUI; la imagen pasa a ser la imagen de cámara del dispositivo ComfyUI («Enviar una imagen de cámara» puede enviarla)."
+      },
+      "fields": [
+        {
+          "key": "prompt",
+          "type": "string",
+          "required": true,
+          "label": {
+            "en": "Describe the image",
+            "fr": "Décrivez l'image",
+            "de": "Beschreibe das Bild",
+            "es": "Describe la imagen"
+          },
+          "description": {
+            "en": "Scene variables work: “the house under {{…}}”.",
+            "fr": "Les variables de scène fonctionnent : « la maison sous {{…}} ».",
+            "de": "Szenenvariablen funktionieren: „das Haus unter {{…}}“.",
+            "es": "Las variables de escena funcionan: «la casa bajo {{…}}»."
+          },
+          "placeholder": {
+            "en": "A house under the snow at sunset",
+            "fr": "Une maison sous la neige au crépuscule",
+            "de": "Ein Haus im Schnee bei Sonnenuntergang",
+            "es": "Una casa bajo la nieve al atardecer"
+          }
+        },
+        {
+          "key": "negative_prompt",
+          "type": "string",
+          "label": {
+            "en": "Negative prompt",
+            "fr": "Prompt négatif",
+            "de": "Negativ-Prompt",
+            "es": "Prompt negativo"
+          },
+          "description": {
+            "en": "Empty: the one of the configuration.",
+            "fr": "Vide : celui de la configuration.",
+            "de": "Leer: der aus der Konfiguration.",
+            "es": "Vacío: el de la configuración."
+          }
+        },
+        {
+          "key": "workflow",
+          "type": "select",
+          "default": "built_in",
+          "label": {
+            "en": "Workflow",
+            "fr": "Workflow",
+            "de": "Workflow",
+            "es": "Workflow"
+          },
+          "options": [
+            {
+              "value": "built_in",
+              "label": {
+                "en": "Built-in (text to image)",
+                "fr": "Intégré (texte vers image)",
+                "de": "Eingebaut (Text zu Bild)",
+                "es": "Integrado (texto a imagen)"
+              }
+            },
+            {
+              "value": "workflow_1",
+              "label": {
+                "en": "Your workflow 1",
+                "fr": "Votre workflow 1",
+                "de": "Dein Workflow 1",
+                "es": "Tu workflow 1"
+              }
+            },
+            {
+              "value": "workflow_2",
+              "label": {
+                "en": "Your workflow 2",
+                "fr": "Votre workflow 2",
+                "de": "Dein Workflow 2",
+                "es": "Tu workflow 2"
+              }
+            },
+            {
+              "value": "workflow_3",
+              "label": {
+                "en": "Your workflow 3",
+                "fr": "Votre workflow 3",
+                "de": "Dein Workflow 3",
+                "es": "Tu workflow 3"
+              }
+            }
+          ]
+        },
+        {
+          "key": "seed",
+          "type": "number",
+          "min": 0,
+          "label": {
+            "en": "Seed",
+            "fr": "Graine",
+            "de": "Seed",
+            "es": "Semilla"
+          },
+          "description": {
+            "en": "Empty: a new image each time. The same seed and text give the same image.",
+            "fr": "Vide : une nouvelle image à chaque fois. Même graine et même texte donnent la même image.",
+            "de": "Leer: jedes Mal ein neues Bild. Gleicher Seed und Text ergeben dasselbe Bild.",
+            "es": "Vacío: una imagen nueva cada vez. La misma semilla y texto dan la misma imagen."
+          }
+        },
+        {
+          "key": "wait",
+          "type": "boolean",
+          "default": true,
+          "label": {
+            "en": "Wait for the image",
+            "fr": "Attendre l'image",
+            "de": "Auf das Bild warten",
+            "es": "Esperar la imagen"
+          },
+          "description": {
+            "en": "Up to 105 s; past that the scene goes on and the image arrives later on the camera.",
+            "fr": "Jusqu'à 105 s ; au-delà la scène continue et l'image arrive plus tard sur la caméra.",
+            "de": "Bis zu 105 s; danach läuft die Szene weiter und das Bild kommt später auf die Kamera.",
+            "es": "Hasta 105 s; después la escena sigue y la imagen llega más tarde a la cámara."
+          }
+        }
+      ],
+      "outputs": [
+        {
+          "key": "status",
+          "type": "string",
+          "label": {
+            "en": "Status (done, queued)",
+            "fr": "Statut (done, queued)",
+            "de": "Status (done, queued)",
+            "es": "Estado (done, queued)"
+          }
+        },
+        {
+          "key": "run_id",
+          "type": "string",
+          "label": {
+            "en": "Run identifier",
+            "fr": "Identifiant de la génération",
+            "de": "Kennung der Generierung",
+            "es": "Identificador de la generación"
+          }
+        },
+        {
+          "key": "seed",
+          "type": "number",
+          "label": {
+            "en": "Seed",
+            "fr": "Graine",
+            "de": "Seed",
+            "es": "Semilla"
+          }
+        },
+        {
+          "key": "duration_seconds",
+          "type": "number",
+          "label": {
+            "en": "Duration (s)",
+            "fr": "Durée (s)",
+            "de": "Dauer (s)",
+            "es": "Duración (s)"
+          }
+        },
+        {
+          "key": "image_url",
+          "type": "string",
+          "label": {
+            "en": "Address of the full image",
+            "fr": "Adresse de l'image complète",
+            "de": "Adresse des vollständigen Bildes",
+            "es": "Dirección de la imagen completa"
+          }
+        }
+      ]
+    },
+    {
+      "key": "stop_generation",
+      "timeout_seconds": 20,
+      "label": {
+        "en": "Stop the generation",
+        "fr": "Arrêter la génération",
+        "de": "Generierung stoppen",
+        "es": "Detener la generación"
+      },
+      "description": {
+        "en": "Stops the image being generated.",
+        "fr": "Arrête l'image en cours de génération.",
+        "de": "Stoppt das gerade generierte Bild.",
+        "es": "Detiene la imagen que se está generando."
+      },
+      "fields": [
+        {
+          "key": "clear_queue",
+          "type": "boolean",
+          "default": false,
+          "label": {
+            "en": "Also clear the queue",
+            "fr": "Vider aussi la file d'attente",
+            "de": "Auch die Warteschlange leeren",
+            "es": "Vaciar también la cola"
+          }
+        }
+      ]
+    },
+    {
+      "key": "free_memory",
+      "timeout_seconds": 20,
+      "label": {
+        "en": "Free the memory of ComfyUI",
+        "fr": "Libérer la mémoire de ComfyUI",
+        "de": "Speicher von ComfyUI freigeben",
+        "es": "Liberar la memoria de ComfyUI"
+      },
+      "description": {
+        "en": "Unloads the models from the graphics card, for a game or another program.",
+        "fr": "Décharge les modèles de la carte graphique, pour un jeu ou un autre programme.",
+        "de": "Entlädt die Modelle aus der Grafikkarte, für ein Spiel oder ein anderes Programm.",
+        "es": "Descarga los modelos de la tarjeta gráfica, para un juego u otro programa."
+      },
+      "fields": []
+    }
+  ]
+}

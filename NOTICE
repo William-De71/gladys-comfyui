@@ -1,0 +1,17 @@
+Gladys ComfyUI integration
+Copyright 2026 William Deren
+
+This product is licensed under the Apache License, Version 2.0 (see LICENSE).
+
+It talks to a ComfyUI server the user runs on their own network, through the
+HTTP and WebSocket routes of ComfyUI (server.py, documented in openapi.yaml of
+https://github.com/comfyanonymous/ComfyUI, GPL-3.0). ComfyUI is a project of
+Comfy Org; this integration is not affiliated with nor endorsed by Comfy Org.
+
+Protocol knowledge
+------------------
+The routes, the history and WebSocket messages, the API format of the
+workflows and the inputs of the core nodes come from the ComfyUI source code
+and its openapi.yaml, read and checked against a running ComfyUI 0.47.0. The
+built-in workflow is the classic text-to-image graph of the core nodes. No
+code was copied from anywhere.

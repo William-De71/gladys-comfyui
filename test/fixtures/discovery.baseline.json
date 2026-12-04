@@ -1,0 +1,373 @@
+{
+  "devices": {
+    "server": {
+      "external_id": "ext:test-integration:server:comfyui",
+      "should_poll": false,
+      "params": ["COMFYUI_HOST"],
+      "features": [
+        {
+          "external_id": "ext:test-integration:server:comfyui:image",
+          "category": "camera",
+          "type": "image",
+          "min": 0,
+          "max": 0,
+          "read_only": true,
+          "has_feedback": false,
+          "supported_options": []
+        },
+        {
+          "external_id": "ext:test-integration:server:comfyui:status",
+          "category": "text",
+          "type": "text",
+          "min": 0,
+          "max": 0,
+          "read_only": true,
+          "has_feedback": false,
+          "supported_options": []
+        },
+        {
+          "external_id": "ext:test-integration:server:comfyui:queue",
+          "category": "counter-sensor",
+          "type": "integer",
+          "min": 0,
+          "max": 1000,
+          "read_only": true,
+          "has_feedback": false,
+          "supported_options": []
+        },
+        {
+          "external_id": "ext:test-integration:server:comfyui:last_duration",
+          "category": "duration",
+          "type": "decimal",
+          "unit": "seconds",
+          "min": 0,
+          "max": 86400,
+          "read_only": true,
+          "has_feedback": false,
+          "supported_options": []
+        }
+      ]
+    },
+    "server_without_version": {
+      "external_id": "ext:test-integration:server:comfyui",
+      "should_poll": false,
+      "params": ["COMFYUI_HOST"],
+      "features": [
+        {
+          "external_id": "ext:test-integration:server:comfyui:image",
+          "category": "camera",
+          "type": "image",
+          "min": 0,
+          "max": 0,
+          "read_only": true,
+          "has_feedback": false,
+          "supported_options": []
+        },
+        {
+          "external_id": "ext:test-integration:server:comfyui:status",
+          "category": "text",
+          "type": "text",
+          "min": 0,
+          "max": 0,
+          "read_only": true,
+          "has_feedback": false,
+          "supported_options": []
+        },
+        {
+          "external_id": "ext:test-integration:server:comfyui:queue",
+          "category": "counter-sensor",
+          "type": "integer",
+          "min": 0,
+          "max": 1000,
+          "read_only": true,
+          "has_feedback": false,
+          "supported_options": []
+        },
+        {
+          "external_id": "ext:test-integration:server:comfyui:last_duration",
+          "category": "duration",
+          "type": "decimal",
+          "unit": "seconds",
+          "min": 0,
+          "max": 86400,
+          "read_only": true,
+          "has_feedback": false,
+          "supported_options": []
+        }
+      ]
+    }
+  },
+  "manifest": {
+    "config_schema": [
+      {
+        "key": "intro",
+        "type": "section"
+      },
+      {
+        "key": "server_url",
+        "type": "string"
+      },
+      {
+        "key": "access_token",
+        "type": "secret"
+      },
+      {
+        "key": "built_in_section",
+        "type": "section"
+      },
+      {
+        "key": "checkpoint",
+        "type": "string"
+      },
+      {
+        "key": "width",
+        "type": "number"
+      },
+      {
+        "key": "height",
+        "type": "number"
+      },
+      {
+        "key": "steps",
+        "type": "number"
+      },
+      {
+        "key": "cfg",
+        "type": "number"
+      },
+      {
+        "key": "sampler",
+        "type": "select"
+      },
+      {
+        "key": "scheduler",
+        "type": "select"
+      },
+      {
+        "key": "negative_prompt",
+        "type": "string"
+      },
+      {
+        "key": "workflows_section",
+        "type": "section"
+      },
+      {
+        "key": "workflow_1_name",
+        "type": "string"
+      },
+      {
+        "key": "workflow_1",
+        "type": "string"
+      },
+      {
+        "key": "workflow_2_name",
+        "type": "string"
+      },
+      {
+        "key": "workflow_2",
+        "type": "string"
+      },
+      {
+        "key": "workflow_3_name",
+        "type": "string"
+      },
+      {
+        "key": "workflow_3",
+        "type": "string"
+      },
+      {
+        "key": "options_section",
+        "type": "section"
+      },
+      {
+        "key": "follow_all",
+        "type": "boolean"
+      },
+      {
+        "key": "language",
+        "type": "select"
+      }
+    ],
+    "config_options": {
+      "sampler": [
+        "euler",
+        "euler_ancestral",
+        "heun",
+        "dpm_2",
+        "dpmpp_2m",
+        "dpmpp_2m_sde",
+        "dpmpp_sde",
+        "dpmpp_3m_sde",
+        "ddim",
+        "uni_pc",
+        "lcm"
+      ],
+      "scheduler": ["normal", "karras", "exponential", "sgm_uniform", "simple", "beta"],
+      "language": ["auto", "en", "fr", "de", "es"]
+    },
+    "actions": ["test_connection"],
+    "widgets": [
+      {
+        "key": "image",
+        "settings": []
+      },
+      {
+        "key": "history",
+        "settings": []
+      },
+      {
+        "key": "server",
+        "settings": []
+      }
+    ],
+    "widget_actions": ["generate", "variation", "stop", "clear_queue", "free_memory"],
+    "scene_triggers": [
+      {
+        "key": "image_ready",
+        "fields": [
+          {
+            "key": "source",
+            "options": ["widget", "comfyui"]
+          },
+          {
+            "key": "workflow",
+            "options": ["built_in", "workflow_1", "workflow_2", "workflow_3"]
+          }
+        ],
+        "variables": [
+          {
+            "key": "prompt",
+            "type": "string"
+          },
+          {
+            "key": "workflow_name",
+            "type": "string"
+          },
+          {
+            "key": "source",
+            "type": "string"
+          },
+          {
+            "key": "run_id",
+            "type": "string"
+          },
+          {
+            "key": "seed",
+            "type": "number"
+          },
+          {
+            "key": "duration_seconds",
+            "type": "number"
+          },
+          {
+            "key": "image_url",
+            "type": "string"
+          }
+        ]
+      },
+      {
+        "key": "generation_failed",
+        "fields": [
+          {
+            "key": "source",
+            "options": ["widget", "comfyui"]
+          },
+          {
+            "key": "workflow",
+            "options": ["built_in", "workflow_1", "workflow_2", "workflow_3"]
+          }
+        ],
+        "variables": [
+          {
+            "key": "prompt",
+            "type": "string"
+          },
+          {
+            "key": "workflow_name",
+            "type": "string"
+          },
+          {
+            "key": "source",
+            "type": "string"
+          },
+          {
+            "key": "run_id",
+            "type": "string"
+          },
+          {
+            "key": "error",
+            "type": "string"
+          },
+          {
+            "key": "node_type",
+            "type": "string"
+          }
+        ]
+      }
+    ],
+    "scene_actions": [
+      {
+        "key": "generate_image",
+        "fields": [
+          {
+            "key": "prompt",
+            "options": []
+          },
+          {
+            "key": "negative_prompt",
+            "options": []
+          },
+          {
+            "key": "workflow",
+            "options": ["built_in", "workflow_1", "workflow_2", "workflow_3"]
+          },
+          {
+            "key": "seed",
+            "options": []
+          },
+          {
+            "key": "wait",
+            "options": []
+          }
+        ],
+        "outputs": [
+          {
+            "key": "status",
+            "type": "string"
+          },
+          {
+            "key": "run_id",
+            "type": "string"
+          },
+          {
+            "key": "seed",
+            "type": "number"
+          },
+          {
+            "key": "duration_seconds",
+            "type": "number"
+          },
+          {
+            "key": "image_url",
+            "type": "string"
+          }
+        ]
+      },
+      {
+        "key": "stop_generation",
+        "fields": [
+          {
+            "key": "clear_queue",
+            "options": []
+          }
+        ],
+        "outputs": []
+      },
+      {
+        "key": "free_memory",
+        "fields": [],
+        "outputs": []
+      }
+    ]
+  }
+}

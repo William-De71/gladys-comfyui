@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="300" viewBox="0 0 900 300">
+  <defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#57606a"/></marker></defs>
+  <rect width="900" height="300" fill="#ffffff"/>
+  <g font-family="DejaVu Sans, Arial, sans-serif" text-anchor="middle">
+    <rect x="20" y="70" width="200" height="150" rx="14" fill="#e8f1fb" stroke="#2f6fb5" stroke-width="2"/>
+    <text x="120" y="110" font-size="19" font-weight="bold" fill="#1f2328">Gladys Assistant</text>
+    <text x="120" y="140" font-size="14" fill="#57606a">camera image, scenes,</text>
+    <text x="120" y="160" font-size="14" fill="#57606a">dashboard widgets</text>
+    <rect x="340" y="70" width="210" height="150" rx="14" fill="#eef8f0" stroke="#1a7f37" stroke-width="2"/>
+    <text x="445" y="100" font-size="17" font-weight="bold" fill="#1f2328">gladys-comfyui</text>
+    <text x="445" y="125" font-size="14" fill="#57606a">Docker container</text>
+    <text x="445" y="145" font-size="14" fill="#57606a">workflows, queue,</text>
+    <text x="445" y="165" font-size="14" fill="#57606a">finished runs,</text>
+    <text x="445" y="185" font-size="14" fill="#57606a">small JPEG; /data</text>
+    <rect x="670" y="70" width="210" height="150" rx="14" fill="#f5f6d8" stroke="#8a9400" stroke-width="2"/>
+    <text x="775" y="105" font-size="17" font-weight="bold" fill="#1f2328">ComfyUI server</text>
+    <text x="775" y="135" font-size="14" fill="#57606a">your computer</text>
+    <text x="775" y="155" font-size="14" fill="#57606a">with a GPU, models,</text>
+    <text x="775" y="175" font-size="14" fill="#57606a">port 8188 (--listen)</text>
+    <path d="M225 135 H335" stroke="#57606a" stroke-width="2" marker-start="url(#a)" marker-end="url(#a)"/>
+    <text x="280" y="115" font-size="12" fill="#57606a">REST</text>
+    <text x="280" y="160" font-size="12" fill="#57606a">+ WebSocket</text>
+    <text x="280" y="245" font-size="12" fill="#57606a">/api/integration/v1/*</text>
+    <path d="M555 135 H665" stroke="#57606a" stroke-width="2" marker-start="url(#a)" marker-end="url(#a)"/>
+    <text x="610" y="115" font-size="12" fill="#57606a">HTTP</text>
+    <text x="610" y="160" font-size="12" fill="#57606a">+ WebSocket</text>
+    <text x="610" y="245" font-size="12" fill="#57606a">local network only</text>
+    <text x="450" y="285" font-size="12" fill="#8c959f">illustration</text>
+  </g>
+</svg>
